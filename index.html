@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎶 You're Invited! - Concert Date 💖</title>
+    <meta name="description" content="A special concert invitation for someone special">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Particle Canvas -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Hidden YouTube Background Music Player -->
+    <div id="youtubePlayer" style="position:absolute; width:1px; height:1px; overflow:hidden; opacity:0; pointer-events:none;"></div>
+
+    <!-- Music Toggle -->
+    <button id="musicToggle" class="music-toggle" aria-label="Toggle music">
+        <span class="music-icon">🎵</span>
+        <span class="music-bars">
+            <span></span><span></span><span></span><span></span>
+        </span>
+    </button>
+
+    <!-- Envelope Opening Section -->
+    <section id="envelope" class="envelope-section">
+        <div class="envelope-container">
+            <div class="floating-hearts">
+                <span>💖</span><span>✨</span><span>💕</span><span>🌸</span><span>💖</span>
+                <span>✨</span><span>💕</span><span>🌸</span><span>💖</span><span>✨</span>
+            </div>
+            <div class="envelope-wrapper">
+                <div class="envelope">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-body">
+                        <div class="letter-preview">
+                            <span class="letter-heart">💌</span>
+                            <p>Ada sesuatu yang spesial untukmu...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button id="openEnvelope" class="open-btn">
+                <span class="btn-sparkle">✨</span>
+                Buka Undangan
+                <span class="btn-sparkle">✨</span>
+            </button>
+            <p class="tap-hint">Ketuk untuk membuka 💖</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main id="mainContent" class="main-content hidden">
+        
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <div class="hero-badge animate-on-scroll">
+                    <span>🎶</span> SPECIAL INVITATION <span>🎶</span>
+                </div>
+                <h1 class="hero-title animate-on-scroll">
+                    <span class="title-line">Yuk, Nonton</span>
+                    <span class="title-line accent">Konser Bareng! 🎤</span>
+                </h1>
+                <p class="hero-subtitle animate-on-scroll">
+                    Aku punya 2 tiket <strong>SOCIAL CHIC JAKARTA 2026</strong> dan ingin mengajakmu untuk momen yang tak terlupakan 💕
+                </p>
+                <div class="hero-date animate-on-scroll">
+                    <div class="date-card">
+                        <span class="date-icon">📅</span>
+                        <div class="date-info">
+                            <span class="date-label">Save The Date</span>
+                            <span class="date-value">Jumat, 31 Juli 2026</span>
+                            <span class="date-venue">📍 Stadion Madyo GBK, Jakarta</span>
+                        </div>
+                    </div>
+                </div>
+                <a href="#countdown" class="scroll-indicator animate-on-scroll">
+                    <span>Scroll ke bawah</span>
+                    <div class="scroll-arrow">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 5v14M5 12l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Countdown Section -->
+        <section id="countdown" class="countdown-section">
+            <div class="section-container">
+                <div class="section-header animate-on-scroll">
+                    <span class="section-emoji">⏰</span>
+                    <h2>Countdown Menuju Hari H!</h2>
+                    <p>Setiap detik semakin dekat dengan momen spesial kita</p>
+                </div>
+                <div class="countdown-grid animate-on-scroll">
+                    <div class="countdown-item" id="cd-days">
+                        <div class="countdown-number">
+                            <span class="cd-value">00</span>
+                        </div>
+                        <span class="countdown-label">Hari</span>
+                    </div>
+                    <div class="countdown-separator">:</div>
+                    <div class="countdown-item" id="cd-hours">
+                        <div class="countdown-number">
+                            <span class="cd-value">00</span>
+                        </div>
+                        <span class="countdown-label">Jam</span>
+                    </div>
+                    <div class="countdown-separator">:</div>
+                    <div class="countdown-item" id="cd-minutes">
+                        <div class="countdown-number">
+                            <span class="cd-value">00</span>
+                        </div>
+                        <span class="countdown-label">Menit</span>
+                    </div>
+                    <div class="countdown-separator">:</div>
+                    <div class="countdown-item" id="cd-seconds">
+                        <div class="countdown-number">
+                            <span class="cd-value">00</span>
+                        </div>
+                        <span class="countdown-label">Detik</span>
+                    </div>
+                </div>
+                <div class="countdown-message animate-on-scroll">
+                    <p id="countdownMsg">Bersiap-siap ya! 🎉</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Outfit Guide Section -->
+        <section id="outfit" class="outfit-section">
+            <div class="section-container">
+                <div class="section-header animate-on-scroll">
+                    <span class="section-emoji">👗</span>
+                    <h2>Outfit Guide</h2>
+                    <p>Biar kita makin matching dan kece di konser!</p>
+                </div>
+                <div class="outfit-theme animate-on-scroll">
+                    <div class="theme-card">
+                        <div class="theme-icon">🎨</div>
+                        <h3>Tema: Warna Cerah!</h3>
+                        <p>Pakai outfit tertutup dengan warna-warna cerah biar tetap sopan, nyaman, dan standout di kerumunan! ✨</p>
+                        <div class="color-palette">
+                            <div class="color-swatch" style="background: #4D96FF;" data-color="Biru"></div>
+                            <div class="color-swatch" style="background: #A8E6A1;" data-color="Hijau Muda"></div>
+                            <div class="color-swatch" style="background: #FF9FC7;" data-color="Pink"></div>
+                            <div class="color-swatch" style="background: #F5E6D3;" data-color="Cream"></div>
+                            <div class="color-swatch" style="background: #FFFFFF; border: 2px solid #e0e0e0;" data-color="Putih"></div>
+                        </div>
+                        <span class="color-name" id="colorName">Pilih warna favoritmu! ✨</span>
+                    </div>
+                </div>
+                <div class="outfit-tips animate-on-scroll">
+                    <h3 class="tips-title">💡 Tips Outfit Tertutup & Trendy</h3>
+                    <div class="tips-grid">
+                        <div class="tip-card" data-tip="1">
+                            <div class="tip-icon">👔</div>
+                            <h4>Atasan Tertutup</h4>
+                            <p>Kaos lengan panjang, oversized shirt, atau outer/cardigan warna cerah yang adem & sopan</p>
+                        </div>
+                        <div class="tip-card" data-tip="2">
+                            <div class="tip-icon">👖</div>
+                            <h4>Bawahan Longgar</h4>
+                            <p>Celana panjang jeans, kulot, atau rok panjang yang nyaman buat gerak bebas</p>
+                        </div>
+                        <div class="tip-card" data-tip="3">
+                            <div class="tip-icon">👟</div>
+                            <h4>Sepatu Nyaman</h4>
+                            <p>Sneakers yang empuk! Kita bakal banyak berdiri & jalan-jalan seru 🎶</p>
+                        </div>
+                        <div class="tip-card" data-tip="4">
+                            <div class="tip-icon">🧕</div>
+                            <h4>Hijab / Aksesori</h4>
+                            <p>Hijab atau bandana/topi warna matching yang siap bikin tampilan kamu makin manis!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Checklist Section -->
+        <section id="checklist" class="checklist-section">
+            <div class="section-container">
+                <div class="section-header animate-on-scroll">
+                    <span class="section-emoji">🎒</span>
+                    <h2>Barang yang Harus Disiapkan</h2>
+                    <p>Checklist ini biar kamu nggak lupa bawa apa aja ya!</p>
+                </div>
+                <div class="checklist-progress animate-on-scroll">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <span class="progress-text" id="progressText">0 / 5 item siap</span>
+                </div>
+                <div class="checklist-grid animate-on-scroll">
+                    <div class="checklist-card" data-item="fan">
+                        <div class="check-circle">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="item-icon">🌀</div>
+                        <h4>Kipas Portable</h4>
+                        <p>Biar tetap adem walau venue rame & panas!</p>
+                        <div class="item-priority">Wajib!</div>
+                    </div>
+                    <div class="checklist-card" data-item="tumbler">
+                        <div class="check-circle">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="item-icon">🥤</div>
+                        <h4>Tumbler</h4>
+                        <p>Stay hydrated! Bawa tumbler sendiri biar hemat & ramah lingkungan 🌿</p>
+                        <div class="item-priority">Wajib!</div>
+                    </div>
+                    <div class="checklist-card" data-item="camera">
+                        <div class="check-circle">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="item-icon">📷</div>
+                        <h4>Kamera Kecil</h4>
+                        <p>Abadikan momen-momen seru kita bareng! Say cheese~ 📸</p>
+                        <div class="item-priority">Penting!</div>
+                    </div>
+                    <div class="checklist-card" data-item="bag">
+                        <div class="check-circle">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="item-icon">👜</div>
+                        <h4>Tas Kecil</h4>
+                        <p>Sling bag atau crossbody yang ringan buat simpan barang-barang penting</p>
+                        <div class="item-priority">Wajib!</div>
+                    </div>
+                    <div class="checklist-card" data-item="shoes">
+                        <div class="check-circle">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="item-icon">👟</div>
+                        <h4>Sepatu Nyaman</h4>
+                        <p>Pilih sneakers favorit yang empuk! Kaki happy, konser makin happy 💃</p>
+                        <div class="item-priority">Wajib!</div>
+                    </div>
+                </div>
+                <div class="checklist-complete hidden" id="checklistComplete">
+                    <div class="complete-animation">
+                        <span>🎉</span>
+                        <h3>Yeay, Semua Siap!</h3>
+                        <p>Kamu sudah siap untuk konser bareng! Can't wait~ 💕</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Love Letter Section -->
+        <section id="letter" class="letter-section">
+            <div class="section-container">
+                <div class="letter-card animate-on-scroll">
+                    <div class="letter-decoration top-left">✨</div>
+                    <div class="letter-decoration top-right">🌸</div>
+                    <div class="letter-decoration bottom-left">🌸</div>
+                    <div class="letter-decoration bottom-right">✨</div>
+                    <div class="letter-content">
+                        <span class="letter-greeting">Dear Sayangku,</span>
+                        <p>
+                            Aku tidaa sabar banget buat nonton <strong>SOCIAL CHIC JAKARTA 2026</strong> bareng kamu! 🎶
+                            Ini bakal jadi momen yang paling spesial.
+                        </p>
+                        <p>
+                            Bayangin kita nyanyi bareng, loncat-loncat, dan bikin memories 
+                            yang nggak akan pernah kita lupain di Stadion Madyo GBK! 
+                            Aku yakin hari itu bakal jadi salah satu hari terbaik kita! 💫
+                        </p>
+                        <p>
+                            Jadi, siap-siap ya! Siapin outfit paling kece kamu,
+                            aksesori paling keren kamu,make up paling cantiik kamu, 
+                            senyum paling manis kamu, dan energi paling full! 
+                            Karena kita akan bersenang-senang sepuasnya~ 🎉
+                        </p>
+                        <span class="letter-signature">
+                            With all my love,<br>
+                            <span class="signature-heart">💖</span> Your one and only
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ticket Section -->
+        <section id="ticket" class="ticket-section">
+            <div class="section-container">
+                <div class="section-header animate-on-scroll">
+                    <span class="section-emoji">🎫</span>
+                    <h2>Our Tickets!</h2>
+                    <p>Ini dia tiket kita berdua~ sudah aku siapin! 🥰</p>
+                </div>
+                <div class="tickets-wrapper animate-on-scroll">
+                    <!-- Ticket 1 -->
+                    <div class="ticket-card" id="ticket1">
+                        <div class="ticket-shimmer"></div>
+                        <div class="ticket-header">
+                            <div class="ticket-brand">
+                                <span class="brand-name">moflip</span>
+                                <span class="brand-divider">|</span>
+                                <span class="brand-tag">E-VOUCHER</span>
+                            </div>
+                        </div>
+                        <div class="ticket-body">
+                            <div class="ticket-event-banner">
+                                <div class="event-logo">
+                                    <span class="logo-text">S<span class="logo-dot">•</span>CIAL<br>CHIC</span>
+                                </div>
+                                <div class="event-details">
+                                    <h3 class="event-title">SOCIAL CHIC JAKARTA 2026</h3>
+                                    <div class="event-meta">
+                                        <div class="meta-item">
+                                            <span class="meta-icon">📅</span>
+                                            <span>31 July - 1, 2 August 2026</span>
+                                        </div>
+                                        <div class="meta-item">
+                                            <span class="meta-icon">📍</span>
+                                            <span>Stadion Madyo GBK, Jakarta</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="ticket-divider">
+                                <div class="divider-circle left"></div>
+                                <div class="divider-line"></div>
+                                <div class="divider-circle right"></div>
+                            </div>
+                            <div class="ticket-info">
+                                <div class="ticket-type">
+                                    <span class="type-label">Tipe Tiket</span>
+                                    <span class="type-value">Normal Daily Pass (Day 1)</span>
+                                    <span class="type-date">31 Juli 2026</span>
+                                </div>
+                                <div class="ticket-badge-item">Tiket 1 of 2 🎫</div>
+                            </div>
+                        </div>
+                        <div class="ticket-footer">
+                            <div class="barcode">
+                                <div class="barcode-lines">
+                                    <span></span><span></span><span></span><span></span><span></span>
+                                    <span></span><span></span><span></span><span></span><span></span>
+                                    <span></span><span></span><span></span><span></span><span></span>
+                                    <span></span><span></span><span></span><span></span><span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ticket 2 -->
+                    <div class="ticket-card" id="ticket2">
+                        <div class="ticket-shimmer"></div>
+                        <div class="ticket-header">
+                            <div class="ticket-brand">
+                                <span class="brand-name">moflip</span>
+                                <span class="brand-divider">|</span>
+                                <span class="brand-tag">E-VOUCHER</span>
+                            </div>
+                        </div>
+                        <div class="ticket-body">
+                            <div class="ticket-event-banner">
+                                <div class="event-logo">
+                                    <span class="logo-text">S<span class="logo-dot">•</span>CIAL<br>CHIC</span>
+                                </div>
+                                <div class="event-details">
+                                    <h3 class="event-title">SOCIAL CHIC JAKARTA 2026</h3>
+                                    <div class="event-meta">
+                                        <div class="meta-item">
+                                            <span class="meta-icon">📅</span>
+                                            <span>31 July - 1, 2 August 2026</span>
+                                        </div>
+                                        <div class="meta-item">
+                                            <span class="meta-icon">📍</span>
+                                            <span>Stadion Madyo GBK, Jakarta</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="ticket-divider">
+                                <div class="divider-circle left"></div>
+                                <div class="divider-line"></div>
+                                <div class="divider-circle right"></div>
+                            </div>
+                            <div class="ticket-info">
+                                <div class="ticket-type">
+                                    <span class="type-label">Tipe Tiket</span>
+                                    <span class="type-value">Normal Daily Pass (Day 1)</span>
+                                    <span class="type-date">31 Juli 2026</span>
+                                </div>
+                                <div class="ticket-badge-item">Tiket 2 of 2 🎫</div>
+                            </div>
+                        </div>
+                        <div class="ticket-footer">
+                            <div class="barcode">
+                                <div class="barcode-lines">
+                                    <span></span><span></span><span></span><span></span><span></span>
+                                    <span></span><span></span><span></span><span></span><span></span>
+                                    <span></span><span></span><span></span><span></span><span></span>
+                                    <span></span><span></span><span></span><span></span><span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="tickets-note animate-on-scroll">✨ Tiketnya sudah aman, tinggal kamu yang bilang MAU! ✨</p>
+            </div>
+        </section>
+
+        <!-- RSVP Section -->
+        <section id="rsvp" class="rsvp-section">
+            <div class="section-container">
+                <div class="section-header animate-on-scroll">
+                    <span class="section-emoji">💌</span>
+                    <h2>Jadi, Kamu ikut kaan?</h2>
+                    <p>Pasti ikut kaan yaah~ 🥺</p>
+                </div>
+                <div class="rsvp-buttons animate-on-scroll">
+                    <button id="btnYes" class="rsvp-btn btn-yes">
+                        <span class="btn-emoji">🥰</span>
+                        <span class="btn-text">Mauuu bangeet bangeet!</span>
+                        <span class="btn-sub">I'd love to! 💕</span>
+                    </button>
+                </div>
+                <div class="rsvp-response hidden" id="rsvpResponse">
+                    <!-- Will be filled by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>Made with 💖 for you</p>
+                <p class="footer-date">Jumat, 31 Juli 2026</p>
+                <div class="footer-hearts">
+                    <span>💕</span><span>🎶</span><span>✨</span><span>🎤</span><span>💕</span>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script src="script.js"></script>
+</body>
+</html>
